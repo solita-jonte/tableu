@@ -1,0 +1,91 @@
+import { columns, type Payment } from "./columns"
+import { DataTable } from "./data-table"
+
+function getData(): Payment[] {
+  // Fetch data from your API here.
+  return [
+    {
+      id: "728ed52f",
+      amount: 100,
+      status: "pending",
+      email: "m@example.com",
+    },
+    {
+      id: "abcd4234",
+      amount: 211.22,
+      status: "success",
+      email: "me@where.what",
+    },
+    {
+      id: "ely34t",
+      amount: 1171.50,
+      status: "success",
+      email: "me@where.what",
+    },
+    {
+      id: "34tlhsdg",
+      amount: 55,
+      status: "success",
+      email: "svein@sysselman.no",
+    },
+    {
+      id: "oij4t",
+      amount: 301.03,
+      status: "success",
+      email: "politi@politi.no",
+    },
+    {
+      id: "asdflkw43",
+      amount: 2234.23,
+      status: "success",
+      email: "oj@crack.nu",
+    },
+    {
+      id: "lh4t4dg",
+      amount: 546.45,
+      status: "success",
+      email: "qua@dala.net",
+    },
+    {
+      id: "l24tsdg",
+      amount: 45745.78,
+      status: "success",
+      email: "me@where.what",
+    },
+    {
+      id: "2ksgdsdg",
+      amount: 45.2,
+      status: "success",
+      email: "me@where.what",
+    },
+    {
+      id: "lkhw4tsdg",
+      amount: 14.5,
+      status: "success",
+      email: "you@where.what",
+    },
+    {
+      id: "asdfkwt",
+      amount: 560,
+      status: "success",
+      email: "me@online.now",
+    },
+    {
+      id: "khwtkuhsdg",
+      amount: 56533,
+      status: "success",
+      email: "me@netherlands.nl",
+    },
+    // ...
+  ]
+}
+
+export default function DemoTable({className}: {className: string}) {
+  const data = getData()
+
+  return (
+    <div className={className + " container mx-auto py-10"}>
+      <DataTable columns={columns} data={data} />
+    </div>
+  )
+}
