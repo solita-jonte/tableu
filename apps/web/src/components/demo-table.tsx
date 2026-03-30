@@ -5,6 +5,7 @@ import {
 import { columns, type Payment } from "./columns"
 import { DataTable } from "./data-table"
 import { CreatePayment } from "./create-payment"
+import { toast } from "sonner"
 
 let data: Payment[] = [
   {
@@ -91,6 +92,7 @@ export default function DemoTable({className}: {className: string}) {
   }
 
   function deleteRows(rows: Row<Payment>[]) {
+    const origLen = tableData.length;
     let filteredData = tableData;
     for (const row of rows) {
       const payment = row.original;
@@ -98,11 +100,13 @@ export default function DemoTable({className}: {className: string}) {
     }
     setTableData(filteredData);
     setRowSelection({});
+    toast.info(`${origLen - filteredData.length} payments removed`)
   }
 
   function addPayment(payment: Payment) {
     setTableData([payment, ...tableData]);
     setShowCreatePayment(false);
+    toast.info("Payment created!")
   }
 
   return (

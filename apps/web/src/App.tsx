@@ -1,3 +1,4 @@
+import { Toaster } from "@workspace/ui/components/sonner";
 import DemoTable from "./components/demo-table"
 
 export function App() {
@@ -8,6 +9,7 @@ export function App() {
           <DemoTable className="sometable"></DemoTable>
         </div>
       </div>
+      <Toaster position="top-center" />
     </div>
   )
 }
