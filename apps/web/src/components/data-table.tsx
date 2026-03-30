@@ -12,6 +12,9 @@ import {
   getFilteredRowModel,
   useReactTable,
 } from "@tanstack/react-table"
+import {
+  type Row,
+} from "@tanstack/table-core"
 
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
@@ -26,21 +29,28 @@ import {
 } from "@workspace/ui/components/table"
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
-  data: TData[]
+  columns: ColumnDef<TData, TValue>[];
+  data: TData[];
+  onCreate: () => void;
+  onDeleteRows: (rows: Row<TData>[]) => void;
+  rowSelection: any;
+  setRowSelection: React.Dispatch<React.SetStateAction<any>>;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  onCreate,
+  onDeleteRows,
+  rowSelection,
+  setRowSelection,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
-  const [rowSelection, setRowSelection] = React.useState({})
 
   const table = useReactTable({
-    data,
-    columns,
+    data: data,
+    columns: columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
@@ -57,7 +67,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div>
-      <div className="flex items-center py-4">
+      <div className="flex items-center py-4 justify-between">
         <Input
           placeholder="Filter emails..."
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
@@ -66,6 +76,13 @@ export function DataTable<TData, TValue>({
           }
           className="max-w-sm"
         />
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onCreate()}
+        >
+          New
+        </Button>
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
@@ -116,6 +133,14 @@ export function DataTable<TData, TValue>({
           {table.getFilteredSelectedRowModel().rows.length} of{" "}
           {table.getFilteredRowModel().rows.length} row(s) selected.
         </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onDeleteRows(table.getFilteredSelectedRowModel().rows)}
+          disabled={table.getFilteredSelectedRowModel().rows.length === 0}
+        >
+          Delete
+        </Button>
         <Button
           variant="outline"
           size="sm"
